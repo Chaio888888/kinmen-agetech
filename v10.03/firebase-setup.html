@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech 教師連線設定</title><style>body{background:#071b35;color:white;font:18px/1.6 system-ui;margin:20px;max-width:760px}a{color:#a1e9e5}button{background:#148897;color:white;border:0;border-radius:10px;padding:14px;font-size:18px}textarea{box-sizing:border-box;width:100%;height:280px;background:#102a42;color:white;font:12px monospace}</style><h1>V10.03 教師連線設定</h1><p>專案 planning-with-ai-5b861｜已提供 Web SDK 設定。先保留現有鎖定模式，完成下列兩項。</p><ol><li><a href="https://console.firebase.google.com/project/planning-with-ai-5b861/authentication/providers" target="_blank">開啟 Authentication 登入方式</a>，啟用 Anonymous（匿名）並儲存。</li><li><a href="https://console.firebase.google.com/project/planning-with-ai-5b861/database/planning-with-ai-5b861-default-rtdb/rules" target="_blank">開啟 Realtime Database 規則</a>。需管理員登入；若此庫已有其他應用規則，請先保存並合併，不要直接覆寫。專用空資料庫才可用下方規則替換，按發布。</li></ol><button onclick="navigator.clipboard.writeText(document.getElementById('rules').value).then(()=>document.getElementById('status').textContent='已複製').catch(()=>document.getElementById('rules').select())">複製房間安全規則</button><p id="status" role="status"></p><textarea id="rules" readonly>{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^[a-f0-9]{32}$/) && data.child('meta').child('expires').val() > now",
+        "meta": {
+          ".write": "auth != null && $room.matches(/^[a-f0-9]{32}$/) && ((!data.exists() && newData.child('owner').val() === auth.uid) || (data.child('owner').val() === auth.uid && data.child('expires').val() > now)) && newData.exists()",
+          ".validate": "newData.hasChildren(['owner','capacity','duration','startAt','expires'])",
+          "owner": {
+            ".validate": "newData.isString() && newData.val() === auth.uid && (!data.exists() || newData.val() === data.val())"
+          },
+          "capacity": {
+            ".validate": "(newData.val() === 2 || newData.val() === 4 || newData.val() === 6 || newData.val() === 8) && (!data.exists() || newData.val() === data.val())"
+          },
+          "duration": {
+            ".validate": "(newData.val() === 60 || newData.val() === 120 || newData.val() === 180) && (!data.exists() || newData.val() === data.val())"
+          },
+          "startAt": {
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 0) || (data.val() === 0 && newData.val() >= now && newData.val() <= now+15000) || newData.val() === data.val())"
+          },
+          "expires": {
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() > now && newData.val() <= now+7260000) || newData.val() === data.val())"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "slots": {
+          "$seat": {
+            ".write": "auth != null && root.child('rooms').child($room).child('meta').child('expires').val() > now && newData.exists() && newData.child('uid').val() === auth.uid && ((data.exists() && data.child('uid').val() === auth.uid) || (!data.exists() && root.child('rooms').child($room).child('meta').child('startAt').val() === 0)) && ($seat === '01' || $seat === '02' || (root.child('rooms').child($room).child('meta').child('capacity').val() >= 4 && ($seat === '03' || $seat === '04')) || (root.child('rooms').child($room).child('meta').child('capacity').val() >= 6 && ($seat === '05' || $seat === '06')) || (root.child('rooms').child($room).child('meta').child('capacity').val() >= 8 && ($seat === '07' || $seat === '08')))",
+            ".validate": "newData.hasChildren(['uid','name','count','pace','distance','ready','done'])",
+            "uid": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20 && newData.val().length > 0"
+            },
+            "count": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000"
+            },
+            "pace": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "distance": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000"
+            },
+            "ready": {
+              ".validate": "newData.isBoolean()"
+            },
+            "done": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</textarea><p>規則拒絕資料庫根目錄讀寫；已登入者須持有高熵房間網址才能讀取未到期房間，選手只能寫自己的座位。有效期2小時僅阻擋存取，不自動刪除資料；管理員可在課程後清理。正式使用前需測試規則、限制API key為Firebase服務、評估App Check及流量配額。不得設定全庫公開。</p><p>兩支手機測試：房主建立2人房→把座位01與02 QR交給不同手機→各自同意、加入、開鏡頭並就緒→房主同步開始。看板更新次數、次／分、距離。此版未支援即時露臉或骨架傳輸、心率裝置串接及防作弊；未實機驗證。</p><a href="index.html">回遊戲</a></html>
