@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech V8.4 MD 學習指令</title><style>body{font:17px/1.6 system-ui;background:#071b35;color:#f3f8ff;padding:20px;max-width:760px;margin:auto}h1{font-size:1.6em}a{color:#9be6e1}nav{display:flex;gap:14px;flex-wrap:wrap}button{background:#70e4d5;color:#073344;border:0;border-radius:8px;font:700 17px system-ui;padding:13px 18px;cursor:pointer}textarea{width:100%;height:55vh;min-height:300px;box-sizing:border-box;background:#fff;color:#172b3d;border-radius:8px;padding:14px;font:15px/1.65 system-ui;resize:vertical}#result{color:#a6ebc8}</style></head><body><h1>V8.4｜MD 學習指令</h1><p>複製指令後貼入免費 ChatGPT，即可自行修改或產生遊戲。</p><nav><a href="../">返回總表</a><a href="index.html">直接玩遊戲</a><a href="student-prompt.md" download>下載 MD 原檔</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></nav><p><button id="copy">一鍵複製完整指令</button> <span id="result" aria-live="polite"></span></p><textarea id="prompt" readonly># V8.4｜滿版運動介面
+
+以 V8.3 教學重建程式為基礎，保留既有偵測條件、校正、音效及循環航程，不覆蓋任何歷史版本。
+
+## 改版要求
+- 先選擇耳到耳／肩到肩、路線、校正；開啟鏡頭後按開始，進入手機滿版鏡頭。
+- 鏡頭保持原比例以避免剪裁臉與手臂；骨架疊在真實鏡頭上。
+- 文字透明無卡片背景，僅顯示次數、速度（平均次／分）、時間、距離（估算公尺）、心率、趟數；沒有裝置資料時心率顯示 —，不偽造。
+- 航線僅保留起迄兩點、虛線與前進點，往返循環。遊戲示意非導航。
+- 結束按鍵返回設定；120 秒演示清楚標示模擬，不可宣稱實測。
+- 使用 HTTPS GitHub Pages 免費發布，各歷史版本獨立資料夾。
+- 保留 V8.3 手／腕／前臂交替觸及的辨識條件，並驗證任何版面改動不影響座標。
+
+## 驗收
+手機直向：開始後無設定面板、無數字底色、骨架與鏡頭對齊、虛線持續前進、結束可回設定。分別驗證演示與實際鏡頭，記錄手動及程式計數。
+</textarea><script>document.getElementById('copy').onclick=async()=>{const p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.value);document.getElementById('result').textContent='已複製！貼到 ChatGPT 即可。'}catch(e){p.focus();p.select();document.getElementById('result').textContent='請長按選取文字並複製。'}};</script></body></html>
