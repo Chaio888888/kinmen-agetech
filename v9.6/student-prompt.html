@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech V9.6 MD 學習指令</title><style>body{font:17px/1.6 system-ui;background:#071b35;color:#f3f8ff;padding:20px;max-width:760px;margin:auto}h1{font-size:1.6em}a{color:#9be6e1}nav{display:flex;gap:14px;flex-wrap:wrap}button{background:#70e4d5;color:#073344;border:0;border-radius:8px;font:700 17px system-ui;padding:13px 18px;cursor:pointer}textarea{width:100%;height:55vh;min-height:300px;box-sizing:border-box;background:#fff;color:#172b3d;border-radius:8px;padding:14px;font:15px/1.65 system-ui;resize:vertical}#result{color:#a6ebc8}</style></head><body><h1>V9.6｜MD 學習指令</h1><p>複製指令後貼入免費 ChatGPT，即可自行修改或產生遊戲。</p><nav><a href="../">返回總表</a><a href="index.html">直接玩遊戲</a><a href="student-prompt.md" download>下載 MD 原檔</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></nav><p><button id="copy">一鍵複製完整指令</button> <span id="result" aria-live="polite"></span></p><textarea id="prompt" readonly># V9.6｜永久保留學生創作功能
+- V9.5 清晰鏡頭、三難度、左右手、語音、四段取景、長者大字、成果卡與本機紀錄全部維持。
+- 恢復 V6.2 我的航海設計：航線、每次虛擬距離、目標揮動次數、船型、天氣、獎勵、運動方向、時間上限、難度、虛擬負重，每欄五種，隨機與套用。
+- 一般運動 60次/60秒航段仍不變。學生模式依自訂目標計算每航段、方向計分及時間上限，虛擬距離不與估算實際運動距離混用。船型與天氣顯示圖示，抵達獎勵累計。
+- 四個個人化素材：角色、手勢、手錶、道具；本機圖片選擇、預覽、清除，預設圖示即可完成，不上傳照片，不用證件。負重僅虛擬。
+- 航海設計可從首頁選擇及套用，不影響遊戲中原有控制。
+- 本版不提供真實心率串接；圖片只是美術素材。保留歷史版本，不覆蓋。
+- 驗收：十欄五選、隨機與套用、照片預覽/清除、模式切換、航段與計時、四段取景及成果流程。手機實際鏡頭需實測。
+</textarea><script>document.getElementById('copy').onclick=async()=>{const p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.value);document.getElementById('result').textContent='已複製！貼到 ChatGPT 即可。'}catch(e){p.focus();p.select();document.getElementById('result').textContent='請長按選取文字並複製。'}};</script></body></html>
