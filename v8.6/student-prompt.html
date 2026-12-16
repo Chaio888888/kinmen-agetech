@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech V8.6 MD 學習指令</title><style>body{font:17px/1.6 system-ui;background:#071b35;color:#f3f8ff;padding:20px;max-width:760px;margin:auto}h1{font-size:1.6em}a{color:#9be6e1}nav{display:flex;gap:14px;flex-wrap:wrap}button{background:#70e4d5;color:#073344;border:0;border-radius:8px;font:700 17px system-ui;padding:13px 18px;cursor:pointer}textarea{width:100%;height:55vh;min-height:300px;box-sizing:border-box;background:#fff;color:#172b3d;border-radius:8px;padding:14px;font:15px/1.65 system-ui;resize:vertical}#result{color:#a6ebc8}</style></head><body><h1>V8.6｜MD 學習指令</h1><p>複製指令後貼入免費 ChatGPT，即可自行修改或產生遊戲。</p><nav><a href="../">返回總表</a><a href="index.html">直接玩遊戲</a><a href="student-prompt.md" download>下載 MD 原檔</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></nav><p><button id="copy">一鍵複製完整指令</button> <span id="result" aria-live="polite"></span></p><textarea id="prompt" readonly># V8.6｜手機直式滿版實景、彩色白框數據
+
+繼承 V8.5 北向小地圖、往返航程及偵測條件，另存獨立版本。
+
+- 啟動後前鏡頭以直式視窗填滿（cover），優先要求直向鏡頭比例；若設備回傳橫向影像，以中央裁切填滿，不再留下上下黑邊。
+- 骨架、橘色虛線及手勢座標使用同一鏡頭裁切／鏡像變換，畫面外的姿態點不繪製。
+- 鏡頭上方六項數字加大，採紅、綠、橙、藍、粉紅、紫色字搭配白色描邊，透明無卡片底色。三欄兩列。
+- 底部保留虛線航程、去／回程、預估剩餘時間及往返次數；右下角保留北向小地圖。
+- 手機須稍微退後，讓手臂仍在中央裁切範圍內。校正設定可改為完整入鏡（可能有留白）。Safari 加入主畫面可減少瀏覽器工具列，網站本身無法強制移除 iOS 工具列。
+- 模擬與實測分開；心率未接入裝置，顯示 —。
+
+驗收：iPhone Safari 直式鏡頭填滿可用視窗；骨架及虛線與人物對齊；文字在明暗背景均可辨識；驗證實際手勢及回程功能。
+</textarea><script>document.getElementById('copy').onclick=async()=>{const p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.value);document.getElementById('result').textContent='已複製！貼到 ChatGPT 即可。'}catch(e){p.focus();p.select();document.getElementById('result').textContent='請長按選取文字並複製。'}};</script></body></html>
