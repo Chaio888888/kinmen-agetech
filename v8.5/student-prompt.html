@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech V8.5 MD 學習指令</title><style>body{font:17px/1.6 system-ui;background:#071b35;color:#f3f8ff;padding:20px;max-width:760px;margin:auto}h1{font-size:1.6em}a{color:#9be6e1}nav{display:flex;gap:14px;flex-wrap:wrap}button{background:#70e4d5;color:#073344;border:0;border-radius:8px;font:700 17px system-ui;padding:13px 18px;cursor:pointer}textarea{width:100%;height:55vh;min-height:300px;box-sizing:border-box;background:#fff;color:#172b3d;border-radius:8px;padding:14px;font:15px/1.65 system-ui;resize:vertical}#result{color:#a6ebc8}</style></head><body><h1>V8.5｜MD 學習指令</h1><p>複製指令後貼入免費 ChatGPT，即可自行修改或產生遊戲。</p><nav><a href="../">返回總表</a><a href="index.html">直接玩遊戲</a><a href="student-prompt.md" download>下載 MD 原檔</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></nav><p><button id="copy">一鍵複製完整指令</button> <span id="result" aria-live="polite"></span></p><textarea id="prompt" readonly># V8.5｜直式鏡頭內北向導航
+
+保留 V8.4 的運動模式、手部感測範圍、骨架、透明六欄數字與兩分鐘模擬，獨立發布新版本。
+
+## 改版
+- 電腦網頁直式 9:16 鏡頭畫面，直向手機盡量填滿可用視窗。保持原始鏡頭比例，避免裁掉手臂與臉。
+- 在鏡頭內右下角疊加北向航線示意小地圖，顯示廈門、大金門、小金門、大膽島、虛線航線及移動中的位置點。
+- 底部虛線進度條以 60 次且至少 60 秒完成航段，抵達後反向顯示，循環航行。去程／回程、往返數、剩餘次數、完成百分比與時間估計同步顯示。
+- 預估剩餘時間取 60 秒最低時間與依本航段平均揮手頻率計算的剩餘時間之較大值；未偵測到揮手時僅顯示至少所需時間。
+- 航線是遊戲示意，不是實際導航；心率未接入裝置，顯示 —。
+
+## 驗收
+測試桌機與手機直向、滿版導航、抵達返程、時間估算、兩分鐘模擬及真實鏡頭動作辨識。保留歷史 V8.4。
+</textarea><script>document.getElementById('copy').onclick=async()=>{const p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.value);document.getElementById('result').textContent='已複製！貼到 ChatGPT 即可。'}catch(e){p.focus();p.select();document.getElementById('result').textContent='請長按選取文字並複製。'}};</script></body></html>
