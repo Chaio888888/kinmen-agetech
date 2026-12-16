@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinmen AgeTech V6.2 MD 學習指令</title><style>body{font:17px/1.6 system-ui;background:#071b35;color:#f3f8ff;padding:20px;max-width:760px;margin:auto}h1{font-size:1.6em}a{color:#9be6e1}nav{display:flex;gap:14px;flex-wrap:wrap}button{background:#70e4d5;color:#073344;border:0;border-radius:8px;font:700 17px system-ui;padding:13px 18px;cursor:pointer}textarea{width:100%;height:55vh;min-height:300px;box-sizing:border-box;background:#fff;color:#172b3d;border-radius:8px;padding:14px;font:15px/1.65 system-ui;resize:vertical}#result{color:#a6ebc8}</style></head><body><h1>V6.2｜MD 學習指令</h1><p>複製指令後貼入免費 ChatGPT，即可自行修改或產生遊戲。</p><nav><a href="../">返回總表</a><a href="index.html">直接玩遊戲</a><a href="student-prompt.md" download>下載 MD 原檔</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></nav><p><button id="copy">一鍵複製完整指令</button> <span id="result" aria-live="polite"></span></p><textarea id="prompt" readonly># V6.2 教學重建指令
+
+## 改版原因
+以拇指指定點作為感測示範；早期曾測得良好，後續回報失敗。
+
+## 本版實作
+原始手部感測。辨識模式：thumb；觸及條件：strict；人體線動態更新：否（初次定位）。
+
+## 驗收
+使用 HTTPS 手機鏡頭，左右各試 10 次，記錄真實計數與人工計數。2分鐘展示是模擬，不可當作真實感測驗證。此版依歷史紀錄重建，不是找回舊程式。
+
+
+## 共同開發規格（貼到免費 ChatGPT）
+請依上述版本差異產生一份可直接部署的完整 index.html（內含 CSS、JavaScript），適合 iPhone Safari、Android Chrome 及桌機。以金門航海為主題，深藍底、白字，先開啟攝影機，再開始運動；提供耳到耳與肩到肩與動態或固定參考線。使用公開可用的瀏覽器姿勢／手部追蹤模型，在使用者同意後啟用鏡頭且不將影像上傳；不能取得鏡頭時清楚提示。依本版辨識模式及觸及條件計算左右交替動作，避免同側重複計數，顯示次數、經過時間、依校正寬度估算的運動距離與航段／往返數；60 次及60秒完成一航段，返程接續計數。提供120秒標明為模擬的展示、聲音開關、重設及臉寬／肩寬校正。攝影機及地圖保持相同尺寸（歷史版如要求不同排版，優先保留本版差異），非醫療測量，路線僅為遊戲示意。
+請另外產生學生操作說明、驗收清單及 GitHub Pages 免費部署步驟，禁止加入付費 API、私密金鑰或需付費的後台。實機驗證必須獨立紀錄，不能將模擬結果宣稱為攝影機測量。
+</textarea><script>document.getElementById('copy').onclick=async()=>{const p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.value);document.getElementById('result').textContent='已複製！貼到 ChatGPT 即可。'}catch(e){p.focus();p.select();document.getElementById('result').textContent='請長按選取文字並複製。'}};</script></body></html>
