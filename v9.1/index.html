@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#030609"><title>Kinmen AgeTech V9.1 Reconstructed Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b35;color:#f3f8ff;font:16px/1.4 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{margin:0;font-size:clamp(21px,4vw,32px);letter-spacing:-.7px}small,.muted{color:#a9cbe6}h2{font-size:17px;margin:0 0 8px}button,select{font:inherit;color:inherit;background:#174675;border:1px solid #4d82aa;border-radius:10px;padding:12px;cursor:pointer}button{font-weight:700;min-height:48px}button:disabled{opacity:.45;cursor:not-allowed}button.active{background:#a94406;border:2px solid #ffad4e;color:white}button.primary{background:#117f9e;border-color:#3ac8db}button:focus-visible,select:focus-visible{outline:3px solid #ffd17c;outline-offset:2px}.actions,.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.actions button{font-size:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.stats div{background:#103458;border-radius:11px;text-align:center;padding:9px 2px;min-width:0}.stats b{display:block;font-size:clamp(18px,3.5vw,27px);font-variant-numeric:tabular-nums}.stats small{font-size:11px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{min-width:0;background:#103458;border:1px solid #305d84;border-radius:15px;padding:10px}.stage{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:9px;background:#06172b}video,canvas,.map{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.map{background:#0a4165;display:block}video{transform:scaleX(-1)}.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;pointer-events:none;font-weight:650;color:#c9def0}.state{font-size:14px;color:#ffd08b;margin:5px 0 8px;min-height:21px}.sub{margin:7px 0;min-height:22px;font-size:14px}.bar{height:9px;background:#284b6a;border-radius:12px;overflow:hidden}.bar i{height:100%;display:block;background:#53e3d6;width:0%;transition:width .2s}.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.foot button{flex:1}.settings{background:#103458;padding:12px;border-radius:12px;margin-top:12px}details summary{cursor:pointer;font-weight:bold}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0}a{color:#92e3ed}.tag{font-size:12px;color:#99c2db;text-align:right;white-space:nowrap}.notice{font-size:12px;color:#9dbbd6;margin:8px 0 0}.mode.active{background:#186a7b;border-color:#50e0d9}.mode{padding:8px}.demoLabel{font-weight:bold;color:#ffd17c}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}.controls button{padding:8px;font-size:14px}@media(max-width:640px){main{padding:9px}.panels{gap:7px}.panel{padding:6px}.panel h2{font-size:13px}.stage{aspect-ratio:3/4}.sub{font-size:11px;min-height:32px}.overlay{font-size:12px}.stats small{font-size:10px}.actions button{font-size:15px}.mode{font-size:13px}.controls button{font-size:12px}.tag{font-size:10px}}
+
+/* V9.1: setup then transparent full-viewport exercise */
+body{background:#071b35}
+.stats{grid-template-columns:repeat(3,1fr);gap:4px 10px}.stats div{background:none;border-radius:0;display:flex;align-items:baseline;gap:5px;justify-content:center;padding:5px 0}.stats b{display:inline;font-size:17px;white-space:nowrap}.stats small{font-size:12px;white-space:nowrap;color:#b6d0df}
+.stage{aspect-ratio:3/4}.panels{grid-template-columns:1fr}.panel{padding:8px}#cameraStage{background:#040810}
+video,canvas{object-fit:contain}.routeLine{display:flex;align-items:center;gap:10px;font-size:13px;color:white;font-weight:650}.routeLine>span{white-space:nowrap}.track{position:relative;flex:1;border-top:2px dashed #d5eef4;min-width:30px}#boat{position:absolute;top:-5px;left:0;width:9px;height:9px;background:#ffbe59;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 1px #fff;transition:left .2s}.fullControls{display:none}.bar{display:none}#routePanel .sub{margin:6px 0 0;min-height:0;text-align:center}
+body.playing{overflow:hidden;background:#030609}body.playing main{position:fixed;inset:0;max-width:none;margin:0;padding:0;width:100%;height:100%;height:100dvh;isolation:isolate;background:#030609}
+body.playing header,body.playing .notice,body.playing .actions,body.playing .modes,body.playing .state,body.playing .controls,body.playing .settings,body.playing #cameraPanel h2,body.playing #cameraPanel .sub,body.playing #routePanel h2{display:none}
+body.playing .panels,body.playing #cameraPanel,body.playing #cameraStage{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;aspect-ratio:auto;background:transparent}
+body.playing #cameraStage{background:#030609}body.playing .overlay{color:transparent;display:none}
+body.playing .stats{position:absolute;z-index:5;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;pointer-events:none;text-shadow:0 0 3px #000,0 1px 4px #000,0 1px 7px #000}
+body.playing .stats div{padding:2px 0;gap:5px;background:transparent;justify-content:flex-start}body.playing .stats b{font-size:clamp(13px,3.8vw,19px);color:#fff}body.playing .stats small{color:#e1edf0;font-size:11px}
+body.playing #routePanel{position:absolute;z-index:6;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 51px);margin:0;padding:0;background:transparent;border:0;border-radius:0;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000,0 0 6px #000}.routeLine{gap:10px}body.playing #routePanel .sub{font-size:12px;margin:5px 0 0}
+body.playing .fullControls{position:absolute;z-index:7;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}body.playing .fullControls button{pointer-events:auto;min-height:36px;padding:4px 11px;color:#fff;background:transparent;border:1px solid #d3e3e8;border-radius:7px;font-size:12px;text-shadow:0 1px 4px #000}#liveLabel{font-size:12px;color:#ffbe59;text-shadow:0 1px 4px #000}
+@media(min-width:650px){body:not(.playing) .panels{grid-template-columns:1fr 1fr;align-items:start}body:not(.playing) .stage{aspect-ratio:4/3}body.playing .stats{grid-template-columns:repeat(6,1fr)}}
+
+/* V9.1: portrait stage on desktop, true viewport on upright handset. */
+body{background:#070e16}
+main{max-width:460px;padding:12px 10px}
+body:not(.playing) .panels{grid-template-columns:1fr;align-items:stretch}
+body:not(.playing) .stage{aspect-ratio:3/4}
+body.playing main{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;max-width:none;box-shadow:0 0 0 1px #456478}
+@media (orientation:portrait) and (max-width:650px){body.playing main{width:100vw;box-shadow:none}}
+body.playing .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}body.playing .stats b{font-size:clamp(13px,3.6vw,17px)}
+#navMini{position:absolute;z-index:4;right:10px;bottom:10px;width:31%;max-width:133px;aspect-ratio:4/5;border:1px solid rgba(171,222,225,.5);border-radius:9px;background:rgba(4,33,49,.58);pointer-events:none;overflow:hidden}
+#navMini canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+body.playing #navMini{bottom:calc(env(safe-area-inset-bottom,0px) + 107px);right:13px;width:29%;max-width:126px}
+body.playing #routePanel{bottom:calc(env(safe-area-inset-bottom,0px) + 47px)}
+#voyage{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#f2ffff;font-size:12px}
+#remain{font-size:11px;margin:2px 0 0;color:#d6e8eb}
+body.playing #routePanel .sub{font-size:12px;min-height:0;margin:4px 0 0}
+body.playing #routePanel #remain{font-size:10px;margin-top:0}
+body.playing .routeLine{font-size:12px}
+body.playing .fullControls{bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+
+/* V9.1: cover the portrait stage; overlay large, outlined readouts. */
+body.playing #video{object-fit:cover;object-position:center center;display:block;width:100%;height:100%;transform:scaleX(-1)}
+body.playing.fit-camera #video{object-fit:contain}
+body.playing #guide{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+body.playing main{overflow:hidden}
+body.playing .stats{left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);gap:4px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.playing .stats div{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;min-width:0;padding:0;background:none;justify-content:flex-start}
+body.playing .stats b{font-size:clamp(17px,4.5vw,24px);font-weight:900;line-height:1.18;color:#ff3d48;-webkit-text-stroke:0.65px #fff;paint-order:stroke fill;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 2px #fff;letter-spacing:-.4px}
+body.playing .stats small{font-size:clamp(12px,3.2vw,15px);font-weight:800;color:#fff;text-shadow:-1px 0 #101723,1px 0 #101723,0 1px #101723,0 -1px #101723,0 2px 4px #000;line-height:1.2}
+body.playing #speed{color:#00c789}body.playing #elapsed{color:#ffb120}body.playing #distance{color:#27a9ff}body.playing #heart{color:#ff4f77}body.playing #trips{color:#b482ff}
+body.playing #routePanel{color:#fff;text-shadow:-1px 0 #000,1px 0 #000,0 1px #000,0 -1px #000,0 2px 4px #000}
+body.playing .routeLine{font-size:14px;font-weight:800}
+body.playing #voyage{font-size:13px;font-weight:800}
+body.playing #routePanel #remain{font-size:12px;font-weight:700}
+body.playing #navMini{background:rgba(5,31,49,.68);border-color:rgba(255,255,255,.8)}
+body.playing .fullControls button{font-size:14px;font-weight:800;border:1.5px solid white;background:rgba(0,0,0,.18)}
+@media(max-width:365px){body.playing .stats b{font-size:16px}body.playing .stats small{font-size:11px}body.playing .stats{left:7px;right:7px}}
+
+/* V9.1 display-only changes; no changes to tracking. */
+body.skeleton-only #video{opacity:0;pointer-events:none}
+#viewMode{width:100%;min-height:44px;margin:0 0 8px}
+body.playing #viewMode{display:none}
+#navMini,body.playing #navMini{border:0;background:none;border-radius:0;overflow:visible;box-shadow:none;width:46%;max-width:190px;aspect-ratio:1.9}
+body.playing #navMini{right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 125px)}
+body.playing .fullControls{justify-content:space-between}
+body.playing .fullControls button{min-height:40px}
+#viewLive{margin-left:auto}
+body.playing #routePanel #remain{font-variant-numeric:tabular-nums}
+/* V9.1 keeps the full display UI, with wide source image letterboxed if needed. */
+body.playing.fit-camera #video{object-fit:contain;object-position:center center;background:#030609}
+</style></head><body><main>
+<header><div><h1>Kinmen AgeTech</h1><small>滿版動作航海</small></div><div class="tag">V9.1</div></header>
+<div class="notice" style="color:#ffd08b">教學重建版 V9.1｜V8.2 感測系統・直式整頁實景・廣視野可切換 · <a href="../index.html">版本總表 / Archive</a></div><div class="actions"><button id="camera">1. 開啟鏡頭</button><button id="start" class="primary" disabled>2. 開始遊戲</button></div>
+<div class="modes"><button id="ear" class="mode active" aria-pressed="true">耳到耳</button><button id="shoulder" class="mode" aria-pressed="false">肩到肩</button></div>
+<button id="viewMode" aria-pressed="false">顯示：實景＋骨架</button><div id="status" class="state" role="status">選模式、開鏡頭、再按開始。預設直式整頁滿版；讓耳肩和手部入鏡。需要更寬取景時，可在校正與設定切換廣視野。</div>
+<div class="stats" aria-label="運動數據"><div><small>次數</small><b id="count">0</b></div><div><small>速度</small><b id="speed">0 次/分</b></div><div><small>時間</small><b id="elapsed">00:00</b></div><div><small>距離</small><b id="distance">0.0 m</b></div><div><small>心率</small><b id="heart">—</b></div><div><small>趟數</small><b id="trips">0</b></div></div>
+<div class="panels"><section class="panel" id="cameraPanel"><h2>鏡頭</h2><div class="stage" id="cameraStage"><video id="video" autoplay muted playsinline></video><canvas id="guide"></canvas><div id="navMini" aria-label="起點至終點航線及航段運動距離"><canvas id="navMap"></canvas></div><div id="cameraOverlay" class="overlay">鏡頭未開啟<br>請點選 1. 開啟鏡頭</div></div><div id="tracking" class="sub">需要允許鏡頭權限。</div></section>
+<section class="panel" id="routePanel"><h2>航程</h2><div class="routeLine"><span id="origin">大金門</span><div class="track"><span id="boat"></span></div><span id="destination">小金門</span></div><div id="voyage" class="sub"><span id="legLabel">去程 1</span><span id="eta">目標 01:00</span><span id="rounds">往返 0</span></div><div id="remain" class="sub">剩 60 次</div><div class="bar"><i id="progress"></i></div></section></div>
+<div class="fullControls"><span id="liveLabel"></span><button id="viewLive" aria-pressed="false">只顯示骨架</button><button id="exit" aria-label="結束運動並返回設定">結束</button></div><div class="controls"><button id="demo">兩分鐘演示</button><button id="sound">聲音：開</button><button id="reset">重設</button></div>
+<details class="settings"><summary>校正與設定</summary><label>鏡頭取景<select id="framing"><option value="cover" selected>直式整頁（預設滿版）</option><option value="contain">廣視野（完整入鏡）</option></select></label><label>臉寬 (cm)<select id="face"></select></label><label>肩寬 (cm)<select id="width"></select></label><label>航線<select id="route"><option value="0">大金門 – 小金門</option><option value="1">小金門 – 廈門</option><option value="2">大金門 – 大膽島</option></select></label><label>感測容許範圍<select id="tol"><option value=".035">標準</option><option value=".055" selected>寬鬆</option><option value=".08">較寬鬆</option></select></label><small>速度以本次平均次/分鐘計算；距離依校正寬度估算。感測使用 V8.2 原本的耳肩定位與手／腕碰線；只隱藏身體骨架。心率尚未接入裝置，顯示 —。預設整頁實景；廣視野選項保留完整鏡頭畫面。滿版可能裁切左右，實際視角仍受前鏡頭硬體限制。鏡頭畫面只在瀏覽器內處理。</small></details>
+<p class="notice">教學重建版，航線為遊戲示意。iPhone 可用 Safari 分享選單加入主畫面，以減少瀏覽器工具列。每航段需 60 次且至少 60 秒。以舒適幅度運動，不適即停止。 <a href="student-prompt.html">學生指令</a> · <a href="../versions.md">Version history</a></p>
+</main>
+<script>
+'use strict';
+const VERSION={"version": "9.1", "tracking": "forearm", "zone": "touch", "dynamic": true, "zh": true, "tolerance": 0.055, "delay": 65, "legGoal": 60};
+const $=id=>document.getElementById(id), video=$('video'), gc=$('guide'), ctx=gc.getContext('2d'), navMap=$('navMap'), nc=navMap.getContext('2d');
+let mode='ear', stream=null, holistic=null, cameraReady=false, loading=false, run=false, demo=false, sound=true, elapsed=0, legTime=0, count=0, legCount=0, legs=0, dist=0, side=null, lastHit=0, lastFrame=0, audio=null, timer=null, processing=false, boundaries=null, currentRoute=0, lastLandmark=0,activeHand=null;
+let skeletonOnly=false;
+function toggleView(){skeletonOnly=!skeletonOnly;document.body.classList.toggle('skeleton-only',skeletonOnly);$('viewMode').textContent=skeletonOnly?'顯示：只顯示骨架':'顯示：實景＋骨架';$('viewLive').textContent=skeletonOnly?'顯示實景':'只顯示骨架';for(const id of ['viewMode','viewLive'])$(id).setAttribute('aria-pressed',String(skeletonOnly))}
+$('viewMode').onclick=toggleView;$('viewLive').onclick=toggleView;
+const routes=[['大金門','小金門'],['小金門','廈門'],['大金門','大膽島']];
+for(let i=10;i<=30;i+=2)$('face').add(new Option(i,i));$('face').value=16;
+for(let i=24;i<=60;i+=2)$('width').add(new Option(i,i));$('width').value=40;
+function say(msg){if(!sound)return;try{if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(msg);u.lang='en-US';speechSynthesis.speak(u)}}catch(e){}}
+function initAudio(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
+function tone(hz=650,t=.08,delay=0){if(!sound||!audio)return;try{let o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+delay;o.frequency.value=hz;g.gain.setValueAtTime(.07,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g);g.connect(audio.destination);o.start(s);o.stop(s+t)}catch(e){}}
+function applause(){for(let i=0;i<8;i++)tone(450+i%3*120,.07,i*.10);say('Great job! You have arrived. Time to sail back.')}
+function setStatus(t){$('status').textContent=t}
+function resize(c){let d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
+// Wider framing is a presentation-only change. Source video is still sent unmodified to the V8.2 detector.
+async function useWidestAvailableZoom(track){
+ try{
+   const z=track?.getCapabilities?.().zoom;
+   if(z&&Number.isFinite(z.min)&&typeof track.applyConstraints==='function'){
+     await track.applyConstraints({advanced:[{zoom:z.min}]});
+   }
+ }catch(e){console.info('Camera zoom adjustment not supported:',e.message)}
+}
+function full(on){document.body.classList.toggle('playing',on);document.body.classList.toggle('fit-camera',$('framing').value==='contain');$('liveLabel').textContent=demo?'模擬展示 · 非實測':'';if(!on)ctx.clearRect(0,0,gc.width,gc.height);update()}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function update(){ $('count').textContent=count;$('speed').textContent=(elapsed?Math.round(count*60/elapsed):0)+' 次/分';$('distance').textContent=dist.toFixed(1)+' m';$('elapsed').textContent=fmtTime(elapsed);$('trips').textContent=legs;let a=routes[currentRoute],r=legs%2,progress=Math.min(legCount/60,legTime/60,1),remaining=Math.max(0,60-legCount),minTime=Math.max(0,60-legTime);$('origin').textContent=a[r];$('destination').textContent=a[1-r];$('legLabel').textContent=(r?'回程 ':'去程 ')+(Math.floor(legs/2)+1);$('rounds').textContent='往返 '+Math.floor(legs/2);let rate=legTime>0?legCount/legTime:0;$('eta').textContent=rate>0?'預估 '+fmtTime(Math.max(minTime,remaining/rate)):(legTime>0?'至少 '+fmtTime(minTime):'目標 01:00');$('remain').textContent='剩 '+remaining+' 次 · '+Math.floor(progress*100)+'% · 累計 '+dist.toFixed(1)+' m';$('boat').style.left=(progress*100)+'%';$('progress').style.width=(progress*100)+'%';drawNav(progress,r)}
+function drawNav(progress,r){
+resize(navMap);let w=navMap.width,h=navMap.height;if(!w||!h)return;
+nc.clearRect(0,0,w,h);
+let [from,to]=r?[routes[currentRoute][1],routes[currentRoute][0]]:routes[currentRoute];
+let x1=w*.20,x2=w*.80,y=h*.36;
+nc.shadowColor='#000';nc.shadowBlur=3;
+nc.strokeStyle='#fff';nc.lineWidth=Math.max(1.5,w*.012);nc.setLineDash([w*.035,w*.025]);
+nc.beginPath();nc.moveTo(x1,y);nc.lineTo(x2,y);nc.stroke();nc.setLineDash([]);
+for(const [x,label] of [[x1,from],[x2,to]]){
+nc.fillStyle='#98f0db';nc.beginPath();nc.ellipse(x,y,w*.045,h*.065,0,0,Math.PI*2);nc.fill();
+nc.fillStyle='#fff';nc.textAlign='center';nc.font='bold '+Math.max(12,w*.074)+'px system-ui';
+nc.fillText(label,x,h*.17);
+}
+nc.fillStyle='#ffbd4a';nc.strokeStyle='#fff';nc.lineWidth=1.5;nc.beginPath();
+nc.arc(x1+(x2-x1)*progress,y,Math.max(3,w*.028),0,Math.PI*2);nc.fill();nc.stroke();
+let step=Number(mode==='ear'?$('face').value:$('width').value)/100;
+nc.textAlign='center';nc.fillStyle='#fff';nc.font='bold '+Math.max(12,w*.071)+'px system-ui';
+nc.fillText('航段 '+(Math.min(legCount,60)*step).toFixed(1)+' / '+(60*step).toFixed(1)+' m',w/2,h*.70);
+nc.font='600 '+Math.max(10,w*.058)+'px system-ui';nc.fillText('運動估算距離',w/2,h*.94);nc.shadowBlur=0;
+}
+function cameraFit(){let w=gc.width,h=gc.height,vr=(video.videoWidth||640)/(video.videoHeight||480),ar=w/h,cover=document.body.classList.contains('playing')&&$('framing').value!=='contain';let dw=cover?(ar>vr?w:h*vr):(ar>vr?h*vr:w),dh=cover?(ar>vr?w/vr:h):(ar>vr?h:w/vr);return {x:(w-dw)/2,y:(h-dh)/2,w:dw,h:dh}}
+const handEdges=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[17,0]];
+function drawHandOnly(p,w,h){
+ if(!p?.length)return;ctx.strokeStyle='#66e9d7';ctx.lineWidth=Math.max(2,gc.width*.004);ctx.lineCap='round';ctx.fillStyle='#a8ffe9';
+ for(const [i,j] of handEdges){let a=p[i],b=p[j];if(!a||!b)continue;ctx.beginPath();ctx.moveTo((1-a.x)*w,a.y*h);ctx.lineTo((1-b.x)*w,b.y*h);ctx.stroke()}
+ for(const a of p){ctx.beginPath();ctx.arc((1-a.x)*w,a.y*h,Math.max(2,gc.width*.0045),0,Math.PI*2);ctx.fill()}
+}
+function drawLastGuides(){if(!boundaries)return;let fit=cameraFit(),w=fit.w,h=fit.h;ctx.save();ctx.translate(fit.x,fit.y);ctx.strokeStyle='#ffb34a';ctx.lineWidth=Math.max(2,w*.006);ctx.setLineDash([w*.022,w*.014]);for(const x of [boundaries.left,boundaries.right]){ctx.beginPath();ctx.moveTo(x*w,Math.max(0,boundaries.y-.20)*h);ctx.lineTo(x*w,Math.min(1,boundaries.y+.22)*h);ctx.stroke()}ctx.restore()}
+function demoFrame(t){if(!demo)return;resize(gc);const w=gc.width,h=gc.height,cx=.5+Math.sin(t/570)*.23,cy=mode==='ear'?.37:.55;ctx.clearRect(0,0,w,h);let p=[{x:cx,y:cy+.10},{x:cx-.04,y:cy+.05},{x:cx-.07,y:cy+.02},{x:cx-.09,y:cy-.02},{x:cx-.10,y:cy-.05}];for(let j=0;j<4;j++)for(let k=0;k<4;k++)p.push({x:cx+(-.045+j*.03)*(1+k*.11),y:cy-.01-k*.038+(j===3?.025:0)});drawHandOnly(p,w,h);ctx.strokeStyle='#ffb34a';ctx.lineWidth=Math.max(2,w*.005);ctx.setLineDash([8,8]);for(const x of mode==='ear'?[.36,.64]:[.25,.75]){ctx.beginPath();ctx.moveTo(x*w,(cy-.12)*h);ctx.lineTo(x*w,(cy+.12)*h);ctx.stroke()}ctx.setLineDash([]);requestAnimationFrame(demoFrame)}
+function hit(s,t){if(side===null){side=s;return}if(side===s||t-lastHit<VERSION.delay)return;side=s;lastHit=t;count++;legCount++;dist+=(Number(mode==='ear'?$('face').value:$('width').value))/100;tone();checkLeg();update()}
+function checkLeg(){if(legCount>=60&&legTime>=60){legs++;legCount=0;legTime=0;applause();setStatus('Arrived! Return journey starts now.');}}
+function onResults(r){resize(gc);ctx.clearRect(0,0,gc.width,gc.height);let p=r.poseLandmarks;if(!p){drawLastGuides();return}$('cameraOverlay').textContent='';let ix=mode==='ear'?[7,8]:[11,12];let a=p[ix[0]],b=p[ix[1]];if(!a||!b||a.visibility<.4||b.visibility<.4){$('tracking').textContent='請稍微退後，讓耳肩定位完整入鏡。';drawLastGuides();return}let left=Math.min(1-a.x,1-b.x),right=Math.max(1-a.x,1-b.x),y=(a.y+b.y)/2;if(mode==='shoulder'&&parseFloat(VERSION.version)>=7.1)y=Math.min(.9,y+.08);if(!VERSION.dynamic&&boundaries){left=boundaries.left;right=boundaries.right;y=boundaries.y;}let span=right-left;if(span<.04){drawLastGuides();return}boundaries={left,right,y};let fit=cameraFit(),w=fit.w,h=fit.h;ctx.save();ctx.translate(fit.x,fit.y);ctx.strokeStyle='#ffb34a';ctx.lineWidth=Math.max(2,w*.006);ctx.setLineDash([w*.022,w*.014]);for(const x of [left,right]){ctx.beginPath();ctx.moveTo(x*w,Math.max(0,y-.20)*h);ctx.lineTo(x*w,Math.min(1,y+.22)*h);ctx.stroke()}ctx.setLineDash([]);drawHandOnly(r.leftHandLandmarks,w,h);drawHandOnly(r.rightHandLandmarks,w,h);let candidates=[[r.leftHandLandmarks,15,13,17,19,21],[r.rightHandLandmarks,16,14,18,20,22]].map(([hand,wi,ei,...finger])=>{let wrist=p[wi],elbow=p[ei],pts=[...(hand||[]),...([wrist,...finger.map(k=>p[k])].filter(q=>q&&q.visibility>.45))];if(VERSION.tracking==='thumb')return(hand?.[4]?[hand[4]]:[]);if(VERSION.tracking==='center')return hand?.[9]?[hand[9]]:wrist?.visibility>.45?[wrist]:[];if(VERSION.tracking==='forearm'&&wrist?.visibility>.45&&elbow?.visibility>.45){for(let f of [.15,.30,.45])pts.push({x:wrist.x+(elbow.x-wrist.x)*f,y:wrist.y+(elbow.y-wrist.y)*f})}return pts});
+let tolerance=VERSION.zone==='strict'?VERSION.tolerance:Number($('tol').value), best=null;for(let handIndex=0;handIndex<candidates.length;handIndex++){if(run&&activeHand!==null&&handIndex!==activeHand)continue;const points=candidates[handIndex];let q=points.filter(pt=>Number.isFinite(pt.x)&&(VERSION.zone==='line'||VERSION.zone==='touch'||Math.abs(pt.y-y)<(VERSION.zone==='strict'?.20:.32)));if(!q.length)continue;let xs=q.map(pt=>1-pt.x);let l=Math.min(...xs)<=left+tolerance,r=Math.max(...xs)>=right-tolerance;if(VERSION.zone==='box'){l=l&&Math.max(...xs)>=left-.10;r=r&&Math.min(...xs)<=right+.10;}if(l&&r)continue;let zone=l?'L':r?'R':null;if(zone&&(best===null||zone!==side)){best=zone;if(run&&activeHand===null)activeHand=handIndex;}}if(candidates.some(q=>q.length)){$('tracking').textContent=best?'Guide touched: '+(best==='L'?'left':'right'):'Hand detected · Sweep across';if(run&&!demo&&best)hit(best,performance.now());}else{$('tracking').textContent='請讓手或手腕入鏡。'}ctx.restore()}
+async function loadModel(){if(window.Holistic)return;await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/holistic.js';s.onload=resolve;s.onerror=()=>reject(Error('Tracking model could not load. Check internet access.'));document.head.append(s)});if(!window.Holistic)throw Error('Tracking library unavailable.')}
+async function camera(){if(loading)return;if(stream){stopCamera();return}if(!navigator.mediaDevices?.getUserMedia){setStatus('Camera requires a secure HTTPS webpage. Publish this package first.');return}loading=true;$('camera').disabled=true;initAudio();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:1280},aspectRatio:{ideal:3/4},resizeMode:{ideal:'none'}},audio:false});await useWidestAvailableZoom(stream.getVideoTracks()[0]);video.srcObject=stream;await video.play();$('cameraOverlay').textContent='Loading motion model…';setStatus('Camera enabled. Loading hand and body tracking…');await loadModel();holistic=new Holistic({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/'+f});holistic.setOptions({modelComplexity:0,smoothLandmarks:true,refineFaceLandmarks:false,minDetectionConfidence:.45,minTrackingConfidence:.4});holistic.onResults(onResults);await holistic.initialize();cameraReady=true;$('camera').classList.add('active');$('camera').textContent='1. 鏡頭已開';$('start').disabled=false;setStatus('鏡頭就緒。確認手臂外側有預留空間，再開始；若仍過近，可固定手機於稍遠處。');frame()}catch(e){stopCamera();setStatus('Camera/tracking unavailable: '+(e.message||e.name)+'. Try the 2-minute demo.')}finally{loading=false;$('camera').disabled=false}}
+async function frame(){if(!cameraReady||!stream)return;try{if(video.readyState>=2&&!processing&&!demo){processing=true;await holistic.send({image:video});processing=false}}catch(e){processing=false;stopCamera();setStatus('Tracking stopped. Enable the camera again.');return}if(cameraReady)requestAnimationFrame(frame)}
+function stopCamera(){boundaries=null;cameraReady=false;run=false;full(false);clearInterval(timer);timer=null;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;try{holistic?.close()}catch(e){}holistic=null;ctx.clearRect(0,0,gc.width,gc.height);$('camera').classList.remove('active');$('camera').textContent='1. 開啟鏡頭';$('start').disabled=true;$('start').classList.remove('active');$('start').textContent='2. 開始遊戲';$('cameraOverlay').textContent='Camera off';$('tracking').textContent='需要允許鏡頭權限。'}
+function stop(){run=false;demo=false;full(false);clearInterval(timer);timer=null;$('start').classList.remove('active');$('start').textContent='2. 開始遊戲';$('start').disabled=!cameraReady;$('demo').textContent='兩分鐘演示'}
+function clear(){stop();elapsed=legTime=count=legCount=legs=dist=0;side=null;activeHand=null;lastHit=0;update()}
+function begin(isDemo){initAudio();if(run||demo){stop();setStatus('Paused.');return}if(!isDemo&&!cameraReady)return;if(isDemo){clear();stopCamera();demo=true;full(true);requestAnimationFrame(demoFrame);$('demo').textContent='停止演示';$('cameraOverlay').textContent='';$('tracking').textContent='Automatic demonstration (simulated).'}else{run=true;full(true);$('start').classList.add('active');$('start').textContent='2. 暫停遊戲'}setStatus(isDemo?'DEMO: simulated motion for 120 seconds.':'Game started. Sweep across the left and right guides.');let began=performance.now();timer=setInterval(()=>{if(!run&&!demo)return;elapsed++;legTime++;if(demo){if(side===null)side='R';hit(side==='L'?'R':'L',performance.now());if(elapsed===120){stop();setStatus('Demo complete: 120 simulated sweeps, 1 round trip.');$('cameraOverlay').textContent='演示完成'}}else tone(410,.025);if(legCount>=55&&legCount<60&&legTime===55)say('Almost there!');checkLeg();update()},1000)}
+$('exit').onclick=()=>{stop();setStatus('運動已結束，數據保留。')};$('camera').onclick=camera;$('start').onclick=()=>begin(false);$('demo').onclick=()=>begin(true);$('reset').onclick=()=>{clear();setStatus('重設. Enable camera or begin a demo.')};$('sound').onclick=()=>{sound=!sound;initAudio();$('sound').textContent='聲音：'+(sound?'開':'關');if(!sound&&'speechSynthesis'in window)speechSynthesis.cancel();else tone(700)};
+for(let m of ['ear','shoulder'])$(m).onclick=()=>{mode=m;side=null;activeHand=null;boundaries=null;for(let z of ['ear','shoulder']){$(z).classList.toggle('active',m===z);$(z).setAttribute('aria-pressed',m===z)}setStatus(m==='ear'?'Sweep between the ear guides.':'Sweep between the shoulder guides. Any hand or wrist may touch.')};$('framing').onchange=()=>{document.body.classList.toggle('fit-camera',$('framing').value==='contain');update()};$('route').onchange=()=>{clear();currentRoute=Number($('route').value);update()};window.addEventListener('resize',update);window.addEventListener('pagehide',()=>{stop();stopCamera()});update();
+</script></body></html>
