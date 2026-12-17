@@ -1,4 +1,18 @@
-# V8.1 教學重建指令
+# Kinmen AgeTech V8.1｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.1 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.1/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.1/student-prompt.html)
+- [下載 V8.1 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.1/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.1)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.1/teaching-qr.svg)
+
+**本版摘要：** 要求攝影機與地圖同樣大小；原回饋仍有排版問題。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 ## 改版原因
 要求攝影機與地圖同樣大小；原回饋仍有排版問題。

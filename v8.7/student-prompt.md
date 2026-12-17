@@ -1,4 +1,18 @@
-# V8.7｜骨架切換、無框雙點航線
+# Kinmen AgeTech V8.7｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.7 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.7/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.7/student-prompt.html)
+- [下載 V8.7 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.7/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.7)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.7/teaching-qr.svg)
+
+**本版摘要：** 實景與純骨架切換、無框雙點航線與估算運動距離，保留下方進度。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 以 V8.6 為基礎另存，僅修改顯示介面，不改手勢偵測、感測容許範圍、骨架座標、音效或航程完成條件。
 

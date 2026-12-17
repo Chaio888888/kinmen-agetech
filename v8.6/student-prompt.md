@@ -1,4 +1,18 @@
-# V8.6｜手機直式滿版實景、彩色白框數據
+# Kinmen AgeTech V8.6｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.6 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.6/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.6/student-prompt.html)
+- [下載 V8.6 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.6/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.6)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.6/teaching-qr.svg)
+
+**本版摘要：** 鏡頭填滿、骨架座標一致、彩色大字白描邊。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 繼承 V8.5 北向小地圖、往返航程及偵測條件，另存獨立版本。
 

@@ -1,4 +1,18 @@
-# V9.0｜手機手持廣視野版
+# Kinmen AgeTech V9.0｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V9.0 遊戲](https://chaio888888.github.io/kinmen-agetech/v9.0/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v9.0/student-prompt.html)
+- [下載 V9.0 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v9.0/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v9.0)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v9.0/teaching-qr.svg)
+
+**本版摘要：** 預設完整入鏡、取消中央裁切，支援時嘗試最小鏡頭縮放；保留 V8.2 感測及 V8.7 介面。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 以 V8.9 為基礎：保留 V8.2 感測系統、V8.7 介面及 V8.9 純手部骨架。
 
 - 手持手機近距離時，預設廣視野（完整入鏡），不把橫向或較寬的攝影畫面強制裁切到直式滿版。若影像比例與畫面不同，允許留白，數據與航行仍保持完整。

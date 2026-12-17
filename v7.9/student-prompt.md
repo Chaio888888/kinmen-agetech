@@ -1,4 +1,18 @@
-# V7.9 教學重建指令
+# Kinmen AgeTech V7.9｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V7.9 遊戲](https://chaio888888.github.io/kinmen-agetech/v7.9/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v7.9/student-prompt.html)
+- [下載 V7.9 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v7.9/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v7.9)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v7.9/teaching-qr.svg)
+
+**本版摘要：** 以7.4概念為基準，開始與開鏡頭橘色回饋，先定位人體，保留寬鬆感測。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 ## 改版原因
 以7.4概念為基準，開始與開鏡頭橘色回饋，先定位人體，保留寬鬆感測。

@@ -1,4 +1,18 @@
-# V9.2｜手持廣視野、左右手自由碰線與回程引導
+# Kinmen AgeTech V9.2｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V9.2 遊戲](https://chaio888888.github.io/kinmen-agetech/v9.2/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v9.2/student-prompt.html)
+- [下載 V9.2 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v9.2/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v9.2)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v9.2/teaching-qr.svg)
+
+**本版摘要：** 不裁切原影像、數據移至鏡頭下、任何指尖或腕部碰線、左右手回程提示。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 - 以 V9.1 為基礎，保留歷史版本。取消預設中央裁切與上方空白；相機原比例從頁面頂部開始，彩色六項數據及航程在鏡頭下方。
 - 前鏡頭優先原生視野，若硬體支援，請求最小 zoom；15–30 cm 手持能否看見半身取決於實機廣角硬體，不用軟體假造畫面。
 - 耳到耳／肩到肩定位虛線維持；只畫選定手骨架，加入實際左／右手選擇。任一可見指尖（包含拇、中、小指等）、手掌、手腕或前臂碰到指定對側線即可計數，不限制手勢或高度。

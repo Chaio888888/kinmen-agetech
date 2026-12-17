@@ -1,4 +1,18 @@
-# V8.5｜直式鏡頭內北向導航
+# Kinmen AgeTech V8.5｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.5 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.5/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.5/student-prompt.html)
+- [下載 V8.5 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.5/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.5)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.5/teaching-qr.svg)
+
+**本版摘要：** 小地圖、去回程、往返次數及剩餘時間估計。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 保留 V8.4 的運動模式、手部感測範圍、骨架、透明六欄數字與兩分鐘模擬，獨立發布新版本。
 

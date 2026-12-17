@@ -1,4 +1,18 @@
-# V9.6｜永久保留學生創作功能
+# Kinmen AgeTech V9.6｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V9.6 遊戲](https://chaio888888.github.io/kinmen-agetech/v9.6/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v9.6/student-prompt.html)
+- [下載 V9.6 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v9.6/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v9.6)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v9.6/teaching-qr.svg)
+
+**本版摘要：** 一般運動保留，創作模式五選參數、隨機、套用、照片本機預覽及虛擬航程。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 - V9.5 清晰鏡頭、三難度、左右手、語音、四段取景、長者大字、成果卡與本機紀錄全部維持。
 - 恢復 V6.2 我的航海設計：航線、每次虛擬距離、目標揮動次數、船型、天氣、獎勵、運動方向、時間上限、難度、虛擬負重，每欄五種，隨機與套用。
 - 一般運動 60次/60秒航段仍不變。學生模式依自訂目標計算每航段、方向計分及時間上限，虛擬距離不與估算實際運動距離混用。船型與天氣顯示圖示，抵達獎勵累計。

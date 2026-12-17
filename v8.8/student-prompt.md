@@ -1,4 +1,18 @@
-# V8.8｜獨立手部追蹤，保留耳肩定位線
+# Kinmen AgeTech V8.8｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.8 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.8/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.8/student-prompt.html)
+- [下載 V8.8 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.8/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.8)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.8/teaching-qr.svg)
+
+**本版摘要：** 保留耳肩模式與參考線；取消身體定位點，由手掌中心往復位移計次。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 V8.7 實機回饋：59–70 秒計數停在 4 次、身體骨架跳動。依使用者補充，保留耳到耳與肩到肩模式和橘色參考線，移除肩、肘及身體原始定位點與骨架連線。
 
 - 獨立 MediaPipe Hands 模型只追蹤手部 21 點（手掌、手背、握拳、手指、手腕皆可嘗試），不依賴肩肘耳人體節點。

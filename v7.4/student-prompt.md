@@ -1,4 +1,18 @@
-# V7.4 教學重建指令
+# Kinmen AgeTech V7.4｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V7.4 遊戲](https://chaio888888.github.io/kinmen-agetech/v7.4/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v7.4/student-prompt.html)
+- [下載 V7.4 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v7.4/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v7.4)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v7.4/teaching-qr.svg)
+
+**本版摘要：** 使用者肯定感測，但指引線位置需改善；原判定程式未取得。教學重建採手部中心／腕部。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 ## 改版原因
 使用者肯定感測，但指引線位置需改善；原判定程式未取得。教學重建採手部中心／腕部。

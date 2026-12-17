@@ -1,4 +1,18 @@
-# V8.4｜滿版運動介面
+# Kinmen AgeTech V8.4｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V8.4 遊戲](https://chaio888888.github.io/kinmen-agetech/v8.4/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v8.4/student-prompt.html)
+- [下載 V8.4 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v8.4/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v8.4)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v8.4/teaching-qr.svg)
+
+**本版摘要：** 無底色文字、骨架、虛線航程與簡潔控制。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 
 以 V8.3 教學重建程式為基礎，保留既有偵測條件、校正、音效及循環航程，不覆蓋任何歷史版本。
 

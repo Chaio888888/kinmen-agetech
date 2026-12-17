@@ -1,4 +1,18 @@
-# V9.3｜三段難度、即時切換、成果卡
+# Kinmen AgeTech V9.3｜學生 MD 教學指令
+
+## 本版教學入口（2026-12-17 補正）
+- [開啟 V9.3 遊戲](https://chaio888888.github.io/kinmen-agetech/v9.3/index.html)
+- [閱讀／複製學生指令](https://chaio888888.github.io/kinmen-agetech/v9.3/student-prompt.html)
+- [下載 V9.3 MD 原檔](https://chaio888888.github.io/kinmen-agetech/v9.3/student-prompt.md)
+- [版本總表與 QR Code](https://chaio888888.github.io/kinmen-agetech/#v9.3)
+
+![左：遊戲 QR Code；右：MD QR Code](https://chaio888888.github.io/kinmen-agetech/v9.3/teaching-qr.svg)
+
+**本版摘要：** 即時切換三模式、成功失敗語音、自拍同意、近7/30日統計及分享。
+
+下方保留歷史教學指令；若有前版規格，以本版新增及修正條款為優先。
+
+---
 - 保留 V9.2。遊戲鏡頭延伸到手機可用視窗底部、透明數據與虛線航程疊印。廣視野原比例，比例不符部分以同一實景模糊填充，填滿裁切可隨時切換；手機硬體視角不能由軟體擴大。
 - 耳到耳、肩到肩、雙臂外側三個模式；運動中隨時切換，保留累計次數、距離、時間、航程。左手／右手選擇仍在開始前。
 - 遊戲校正預設臉寬 17 cm、肩線總寬 46 cm（中線左右各 23）、外臂線總寬 66 cm（各 33）；可調。非人口常模。外臂以肩線外擴比例定位，落在影像外提示調整，不將未過線算成功。

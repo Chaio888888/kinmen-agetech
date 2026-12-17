@@ -1,7 +1,11 @@
 # Kinmen AgeTech｜歷史紀錄本與外掛註冊交接
-更新日期：2026-12-17（台灣時間）｜目前版本：V10.28（測試）
+更新日期：2026-12-17（台灣時間）｜目前版本：V10.31（測試）
 
-[版本總表](index.html) · [最新單人／多人入口](v10.28/index.html) · [工廠多人入口](v10.04/index.html?factory=1) · [永久保留規格](AGENTS.md) · [GitHub 原始專案](https://github.com/Chaio888888/kinmen-agetech)
+[版本總表](index.html) · [最新單人／多人入口](v10.31/index.html) · [工廠多人入口](v10.04/index.html?factory=1) · [永久保留規格](AGENTS.md) · [GitHub 原始專案](https://github.com/Chaio888888/kinmen-agetech)
+
+## 教學入口補正（2026-12-17）
+
+[每版遊戲與 MD QR Code](index.html) · [教學連結總表 MD](teaching-index.md)。共 69 個版本入口。V10.05 原 Dot ZIP 已找回並作封存預覽（未配置 Firebase）；V10.25 未找到獨立檔。歷史遊戲檔不改。
 
 ## 1. 保存範圍與發布狀態
 
