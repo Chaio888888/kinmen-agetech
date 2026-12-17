@@ -1,9 +1,9 @@
 # 金門 AgeTech｜教學入口總表
 
-更新：2026-12-17；69 個版本入口（含 V10.05 封存預覽）。
+更新：2026-12-17；70 個版本入口（含 V10.05 封存預覽）。
 [線上總表及 QR Code](https://chaio888888.github.io/kinmen-agetech/) · [完整歷史與外掛方案](https://chaio888888.github.io/kinmen-agetech/history.html)
 
-V6.2–V8.3 是依歷史重建；V10.05 無 Firebase 設定，不保證跨機同步；V10.25 尚未找到。
+V6.2–V8.3 是依歷史重建；V10.05 無 Firebase 設定，不保證跨機同步。
 
 |版本|本版重點|遊戲|學生 MD|QR Code|
 |---|---|---|---|---|
@@ -76,3 +76,4 @@ V6.2–V8.3 是依歷史重建；V10.05 無 Firebase 設定，不保證跨機同
 |V10.29|滿版鏡頭・教練及熱量分離|[遊戲](https://chaio888888.github.io/kinmen-agetech/v10.29/index.html)|[學生 MD](https://chaio888888.github.io/kinmen-agetech/v10.29/student-prompt.md) · [閱讀](https://chaio888888.github.io/kinmen-agetech/v10.29/student-prompt.html)|[兩個 QR Code](https://chaio888888.github.io/kinmen-agetech/v10.29/teaching-qr.svg)|
 |V10.30|即時動作失敗修正指引|[遊戲](https://chaio888888.github.io/kinmen-agetech/v10.30/index.html)|[學生 MD](https://chaio888888.github.io/kinmen-agetech/v10.30/student-prompt.md) · [閱讀](https://chaio888888.github.io/kinmen-agetech/v10.30/student-prompt.html)|[兩個 QR Code](https://chaio888888.github.io/kinmen-agetech/v10.30/teaching-qr.svg)|
 |V10.31|設定儲存套用・個人化道具連動|[遊戲](https://chaio888888.github.io/kinmen-agetech/v10.31/index.html)|[學生 MD](https://chaio888888.github.io/kinmen-agetech/v10.31/student-prompt.md) · [閱讀](https://chaio888888.github.io/kinmen-agetech/v10.31/student-prompt.html)|[兩個 QR Code](https://chaio888888.github.io/kinmen-agetech/v10.31/teaching-qr.svg)|
+|V10.32|統一發布入口・完整演算法與評分歷史|[遊戲](https://chaio888888.github.io/kinmen-agetech/v10.32/index.html)|[學生 MD](https://chaio888888.github.io/kinmen-agetech/v10.32/student-prompt.md) · [閱讀](https://chaio888888.github.io/kinmen-agetech/v10.32/student-prompt.html)|[兩個 QR Code](https://chaio888888.github.io/kinmen-agetech/v10.32/teaching-qr.svg)|

@@ -5,7 +5,7 @@
 
 ## 教學入口補正（2026-12-17）
 
-[每版遊戲與 MD QR Code](index.html) · [教學連結總表 MD](teaching-index.md)。共 69 個版本入口。V10.05 原 Dot ZIP 已找回並作封存預覽（未配置 Firebase）；V10.25 未找到獨立檔。歷史遊戲檔不改。
+[每版遊戲與 MD QR Code](index.html) · [教學連結總表 MD](teaching-index.md)。共 70 個版本入口。V10.05 原 Dot ZIP 已找回並作封存預覽（未配置 Firebase）。歷史遊戲檔不改。
 
 ## 1. 保存範圍與發布狀態
 
@@ -308,3 +308,8 @@ iPhone實際語音輸出待實測。
 [遊戲](v10.31/index.html) · [學生指令](v10.31/student-prompt.md) · [公開參數](v10.31/parameters.html) · [本機運動歷史](v10.31/workout-history.html)
 
 驗證：本機設定儲存、道具規格、航海參數、本場資料不重算、暫停後分段立即套用、放棄修改、原感測、教練、計分、報表與雲端模擬均通過；真人手機相機及實際跨機驗證仍待測。
+
+
+## V10.32（2026-12-17）
+延續 V10.31 單人／多人遊戲、滿版鏡頭、學生航海設計、個人化素材與設定儲存；新增統一遊戲入口、手機開發測試、現行演算法及歷史評分區段查詢。舊版本及本機資料保留不重算，五組 Node 回歸測試通過；手機真人鏡頭、排版與跨機連線待驗證。
+[遊戲](v10.32/index.html) · [開發測試](v10.32/test-mobile.html) · [演算法及評分](v10.32/parameters.html) · [本機評分史](v10.32/workout-history.html) · [學生指令](v10.32/student-prompt.md)
