@@ -5,7 +5,7 @@
 body.in-session main{max-width:none;height:100dvh;padding:6px;overflow:hidden}body.in-session #activity{height:100%;margin:0;display:flex;flex-direction:column;min-height:0}body.in-session .split{flex:1;min-height:0;height:auto;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.in-session .own{position:relative;top:auto;display:flex;flex-direction:column;min-height:0}body.in-session .own iframe{flex:1;height:100%;min-height:0}body.in-session .others{display:flex;flex-direction:column;min-height:0}body.in-session .others #cards{flex:1;max-height:none;min-height:0}body.in-session .card{flex:0 0 auto}body.in-session #activity>details:last-child{font-size:11px;max-height:90px;overflow:auto}body.in-session #activity>details:last-child summary{padding:2px 0}body.in-session .shareSettings[open]{max-height:150px;overflow:auto}
 #cards[data-crowd=many] .card{grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;gap:3px;padding:4px}#cards[data-crowd=many] .card h3{grid-column:1/-1;font-size:11px}#cards[data-crowd=many] .thumb{width:min(100%,76px)}#cards[data-crowd=many] .stats{gap:2px}#cards[data-crowd=many] .stats span{padding:2px;font-size:9px}#cards[data-crowd=many] .stats small{font-size:9px}#cards[data-crowd=many] .stats b{font-size:10px;line-height:1.2}
 #coachCard{flex:0 0 auto;border:1px solid #548e9e;border-radius:10px;background:#0a233a;padding:6px;margin-bottom:5px;min-width:0}.coachHeader{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;color:#a9eedc}#coachSound{min-height:26px;min-width:28px;font-size:13px;padding:2px 5px;border-radius:6px}#coachMode{font-size:11px;color:#c2dfeb}#coachFigure{display:block;width:100%;height:clamp(64px,18dvh,130px);margin:2px auto;background:#0b1c2b;border-radius:6px}.coachCount{display:flex;justify-content:space-between;gap:2px;font-size:10px;color:#c5e7e7;flex-wrap:wrap}.coachCount b{font-size:14px;color:#ffdb8c}#coachCue{font-size:11px;line-height:1.3;color:#a9eedc;padding-top:4px;min-height:2.3em}#cards{min-height:0}body.in-session .others{overflow:hidden}
-/* V10.25: camera-first portrait layout; teammates are independently horizontally scrollable. */
+/* V10.26: camera-first portrait layout; teammates are independently horizontally scrollable. */
 body.in-session .split{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:6px}
 body.in-session .own{padding:5px}
 body.in-session .own h2{display:none}
@@ -26,7 +26,7 @@ body.in-session .activityHead{margin-bottom:4px}
 body.in-session .shareSettings[open]{max-height:100px}
 body.in-session #activity>details:last-child{max-height:62px}
 @media(max-height:470px){body.in-session .split{grid-template-rows:minmax(0,3fr) minmax(0,2fr)}body.in-session .shareSettings[open]{max-height:64px}}
-/* V10.25: no outer stat row; the embedded camera draws a HUD. */
+/* V10.26: no outer stat row; the embedded camera draws a HUD. */
 body.in-session main{padding:2px}
 body.in-session .own{padding:0;overflow:hidden;border-radius:9px}
 body.in-session .own iframe{display:block;border-radius:9px;margin:0}
@@ -38,7 +38,7 @@ body.in-session.no-peers .split{grid-template-rows:minmax(0,1fr) auto}
 body.in-session.no-peers .split .others{min-height:50px}
 body.in-session.no-peers .split .others #cards{flex:0 0 auto;min-height:20px}
 body.in-session.no-peers .split .others .empty{margin:0 2px 2px}
-/* V10.25: setup is one vertically scrollable page, never a cropped fixed iframe. */
+/* V10.26: setup is one vertically scrollable page, never a cropped fixed iframe. */
 html,body{max-width:100%;overflow-x:clip}
 body.in-session:not(.game-running) main{height:auto;min-height:100dvh;overflow:visible}
 body.in-session:not(.game-running) #activity{height:auto;min-height:0}
@@ -66,19 +66,8 @@ body.in-session.game-running .own iframe{width:100%;max-width:100%;min-width:0;h
 #consentRow.guideNext input{accent-color:#bd2b24;outline:3px solid #d53d25;outline-offset:3px;animation:consentPulse .72s ease-in-out infinite!important}
 @keyframes consentPulse{0%,100%{transform:scale(1);outline-color:#d53d25}50%{transform:scale(1.2);outline-color:#fff}}
 @media(prefers-reduced-motion:reduce){#setup .guideNext,#consentRow.guideNext input{animation:none!important}}
-
-/* V10.25: one scrolling page, including the complete live camera iframe and teammate strip. */
-body.in-session.game-running main{height:auto;min-height:100dvh;overflow:visible}
-body.in-session.game-running #activity{height:auto;min-height:0;display:flex;flex-direction:column}
-body.in-session.game-running .split,body.in-session.game-running.no-peers .split{display:flex;flex-direction:column;flex:none;height:auto;min-height:0}
-body.in-session.game-running .own{position:relative;top:auto;width:100%;height:auto;flex:none;overflow:visible}
-body.in-session.game-running .own iframe{width:100%;height:var(--setup-height,1100px);flex:none;min-height:0;max-width:100%}
-body.in-session.game-running .others{flex:none;min-height:50px;max-width:100%}
-body.in-session.game-running .others #cards{flex:none;min-height:50px;max-height:none;touch-action:pan-x pan-y}
-body.in-session.game-running #cards .card{min-height:120px}
-body.in-session.game-running .shareSettings[open],body.in-session.game-running #activity>details:last-child{max-height:none;overflow:visible}
 </style></head><body><main>
-<p class="muted">金門航海遊戲 · V10.25 單人多人・分區捲動</p><h1>選同一條航線，一起出發</h1>
+<p class="muted">金門航海遊戲 · V10.26 原滿版鏡頭・文字微調</p><h1>選同一條航線，一起出發</h1>
 <p class="muted">同一群組、同一航線即可一起運動。匿名加入；預設只共享骨架與數據，影像須另行同意。</p>
 <section id="setup"><div class="lobbyTools"><button id="lobbySettings" type="button">⚙ 設定</button></div><p id="lobbyStep" class="lobbyStep">① 選擇單人或多人</p><div id="toolbar"><button id="solo">單人運動</button><button id="team" aria-pressed="true">多人連線</button></div><div id="cloudControls"><p id="consentRow"><label><input type="checkbox" id="consent"> 同意傳送匿名次數、頻率、進度、航段、距離、時間及選定的動作畫面給同一群組</label></p><p><button id="share">複製群組連結</button> <button id="demoMode">改用本機模擬</button></p><p id="connection" role="status" class="muted">尚未連線</p><p><a href="firebase-setup.html">管理員連線設定</a></p></div><h2>選擇航線</h2><div id="tabs" aria-label="航線"></div><p><button id="start" class="primary">進入運動畫面</button></p><p id="status" aria-live="polite">選一條航線再開始。</p></section>
 <div id="activity" hidden>

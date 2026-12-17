@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await context.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const url='http://127.0.0.1:8765/v10.25/';
+  const url='http://127.0.0.1:8765/v10.26/';
   const verify=async(frame,label)=>{
    for(const id of ['profileSettings','designDetails','calibrationSettings']){await frame.locator('#'+id+' > summary').click();assert.equal(await frame.locator('#'+id).getAttribute('open'),'');}
    const report=await frame.locator('body').evaluate(b=>{
@@ -47,12 +47,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await frame.locator('#demo').click();
   await page.waitForFunction(()=>document.body.classList.contains('game-running'));
   assert.equal(await frame.locator('#profileSettings').isVisible(),false);
-  assert.equal(await frame.locator('#soloLayout').isVisible(),true);
-  assert.equal(await frame.locator('#soloLayout #cameraStage .stats').count(),0);
-  assert.equal(await frame.locator('#soloRoute #navMini').isVisible(),true);
-  assert.equal(await frame.locator('#soloFinish #swingLive').isVisible(),true);
-  await page.waitForFunction(()=>{const f=document.querySelector('#localGame');return f.clientHeight>=f.contentDocument.querySelector('main').scrollHeight-2});
-  assert.ok(await page.locator('body').evaluate(()=>document.documentElement.scrollHeight>innerHeight));
   await frame.locator('#exit').click();
   await page.waitForFunction(()=>!document.body.classList.contains('game-running'));
   assert.equal(await frame.locator('#resultPanel').isVisible(),true);

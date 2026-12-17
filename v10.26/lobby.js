@@ -40,7 +40,7 @@ $('swing').onclick=()=>{if(!mine)return;if(!mine.practice){mine.beforePractice=c
 window.addEventListener('message',e=>{const m=e.data;if(e.origin!==location.origin||e.source!==$('localGame').contentWindow||!mine)return;
 if(m?.kind==='kinmen-layout'){
  const live=m.playing===true,was=document.body.classList.contains('game-running');
- if(Number.isFinite(m.height)&&m.height>0&&m.height<250000)$('localGame').style.setProperty('--setup-height',Math.ceil(m.height)+'px');
+ if(!live&&Number.isFinite(m.height)&&m.height>0&&m.height<250000)$('localGame').style.setProperty('--setup-height',Math.ceil(m.height)+'px');
  document.body.classList.toggle('game-running',live);
  if(live&&!was)window.scrollTo(0,0);
  if(m.result===true&&was)$('activity').scrollIntoView({block:'start'});
