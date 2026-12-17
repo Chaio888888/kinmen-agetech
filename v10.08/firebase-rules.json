@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "routeGroups": {
+      "$group": {
+        "$route": {
+          ".read": "auth != null && $group.matches(/^[a-f0-9]{32}$/) && $route.matches(/^[0-4]$/)",
+          "$uid": {
+            "count": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+            },
+            "pace": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+            },
+            "progress": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "legs": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+            },
+            "joined": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 60000"
+            },
+            "seen": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 1000"
+            },
+            "$other": {
+              ".validate": false
+            },
+            ".write": "auth != null && auth.uid === $uid && $group.matches(/^[a-f0-9]{32}$/) && $route.matches(/^[0-4]$/)",
+            ".validate": "newData.hasChildren(['count','pace','progress','legs','joined','seen'])"
+          }
+        }
+      }
+    }
+  }
+}
