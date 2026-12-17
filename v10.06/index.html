@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>金門航海｜同航一起出發</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#071d35;color:#f1f8fc;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:18px}h1,h2{margin:6px 0 12px}p{margin:8px 0}button,a.button{font:inherit;border:1px solid #5896b9;background:#103956;color:#fff;padding:11px 15px;border-radius:10px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-block}button:disabled{opacity:.5;cursor:default}button.primary,button[aria-pressed=true]{background:#a8efdf;color:#082b3f;font-weight:bold}section,.card{border-radius:14px;padding:14px;background:#102b46;margin-bottom:12px}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}#toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.muted,small{color:#c7dbe9}.map{width:100%;aspect-ratio:3.6;display:block;background:#0d4565;border-radius:12px}.card{border:1px solid #477496;margin:0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:14px}.stats span{padding:5px;background:#0b243b;border-radius:5px}.card h3{margin:0 0 5px}.card progress{width:100%;accent-color:#88e9d9}iframe{width:100%;height:65vh;border:0;border-radius:10px}summary{cursor:pointer;font-weight:bold;padding:10px 0}@media(max-width:550px){main{padding:12px}.map{aspect-ratio:2.4}}
+</style></head><body><main>
+<p class="muted">金門航海遊戲 · V10.06 介面測試</p><h1>選同一條航線，一起出發</h1>
+<p class="muted">本版只在同一瀏覽器的分頁間同步，尚不能跨手機。畫面只顯示運動數據，不傳他人的鏡頭。</p>
+<section><div id="toolbar"><button id="solo">單人運動</button><button id="team" aria-pressed="true">多人連線</button></div><h2>選擇航線</h2><div id="tabs" aria-label="航線"></div><p><button id="start" class="primary">開始</button></p><p id="status" aria-live="polite">選一條航線再開始。</p></section>
+<div id="activity" hidden><section><h2 id="title"></h2><p id="headCount" aria-live="polite"></p><svg id="map" class="map" viewBox="0 0 360 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="航線與船隻進度示意圖">
+<path d="M0 22Q35 4 95 21M264 83Q314 70 360 78" stroke="#42909f" fill="none" opacity=".6" stroke-width="2"/>
+<path id="track" fill="none" stroke="#bad9a3" stroke-width="2.4" stroke-dasharray="4 4"/><g id="boats"></g>
+<text id="origin" x="22" y="85" fill="#fff" font-size="11"></text><text id="dest" x="334" y="85" text-anchor="end" fill="#fff" font-size="11"></text>
+</svg><small>示意地圖，不作真實導航。卡片顯示每位玩家的本段進度。</small></section>
+<section><h2>同航選手</h2><div id="cards"></div></section>
+<section><div id="toolbar"><button id="leave">離開航線</button><button id="add">＋模擬一位隊員</button><button id="resetDemo">清除模擬隊員</button><button id="swing">模擬一次揮手</button></div><p class="muted">模擬資料只留在本頁，不混入其他人的計分。</p>
+<details id="cameraPanel"><summary>開啟我的鏡頭與運動畫面</summary><iframe id="localGame" title="自己的本機運動畫面" allow="camera; fullscreen"></iframe></details></section></div>
+</main><script src="lobby.js"></script></body></html>
