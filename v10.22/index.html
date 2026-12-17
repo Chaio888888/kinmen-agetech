@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>金門航海｜同航一起出發</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#071d35;color:#f1f8fc;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:18px}h1,h2{margin:6px 0 12px}p{margin:8px 0}button,a.button{font:inherit;border:1px solid #5896b9;background:#103956;color:#fff;padding:11px 15px;border-radius:10px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-block}button:disabled{opacity:.5;cursor:default}button.primary,button[aria-pressed=true]{background:#a8efdf;color:#082b3f;font-weight:bold}section,.card{border-radius:14px;padding:14px;background:#102b46;margin-bottom:12px}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}#toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.muted,small{color:#c7dbe9}.map{width:100%;aspect-ratio:3.6;display:block;background:#0d4565;border-radius:12px}.card{border:1px solid #477496;margin:0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:14px}.stats span{padding:5px;background:#0b243b;border-radius:5px}.card h3{margin:0 0 5px}.card progress{width:100%;accent-color:#88e9d9}iframe{width:100%;height:65vh;border:0;border-radius:10px}summary{cursor:pointer;font-weight:bold;padding:10px 0}@media(max-width:550px){main{padding:12px}.map{aspect-ratio:2.4}}
+ 
+#activity{margin-top:8px}.activityHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.activityHead small{display:block}.split{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:7px;align-items:start}.split h2{font-size:15px;margin:0 0 6px}.own,.others{min-width:0;background:#102b46;padding:7px;border-radius:11px}.own{position:sticky;top:0}.own iframe{height:68vh;min-height:330px;background:#050d16;width:100%;display:block}.others #cards{display:flex;flex-direction:column;gap:7px;max-height:78vh;overflow:auto}.card{padding:6px;min-width:0;display:grid;justify-items:center;gap:4px}.card h3{font-size:13px;margin:0;width:100%;overflow-wrap:anywhere}.thumb{width:min(100%,113px);aspect-ratio:1;background:#071b2e;border:1px solid #32647a;border-radius:7px;display:grid;place-items:center;overflow:hidden;text-align:center;font-size:10px;color:#a8c8da}.thumb svg,.thumb img{width:100%;height:100%;object-fit:contain;display:block}.stats{width:100%;gap:3px;grid-template-columns:repeat(2,minmax(0,1fr));font-size:11px}.stats span{padding:4px;min-width:0;font-size:11px;line-height:1.35}.stats b{font-size:13px;display:block;overflow-wrap:anywhere}.stats small{font-size:10px}.shareSettings{margin:0 0 6px;padding:5px;background:#102b46;border-radius:8px;font-size:12px}.shareSettings summary{padding:4px;cursor:pointer}.shareSettings label,.shareSettings small{display:block;margin:5px 0}.shareSettings h2{font-size:16px}body.in-session main>h1,body.in-session main>p,body.in-session #setup{display:none}.others .empty{font-size:12px;color:#b7d6e5}.activityHead button{min-height:36px;padding:4px 10px;font-size:13px}@media(max-width:550px){main{padding:6px}.split{gap:5px}.own,.others{padding:5px}.stats b{font-size:12px}}
+body.in-session main{max-width:none;height:100dvh;padding:6px;overflow:hidden}body.in-session #activity{height:100%;margin:0;display:flex;flex-direction:column;min-height:0}body.in-session .split{flex:1;min-height:0;height:auto;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.in-session .own{position:relative;top:auto;display:flex;flex-direction:column;min-height:0}body.in-session .own iframe{flex:1;height:100%;min-height:0}body.in-session .others{display:flex;flex-direction:column;min-height:0}body.in-session .others #cards{flex:1;max-height:none;min-height:0}body.in-session .card{flex:0 0 auto}body.in-session #activity>details:last-child{font-size:11px;max-height:90px;overflow:auto}body.in-session #activity>details:last-child summary{padding:2px 0}body.in-session .shareSettings[open]{max-height:150px;overflow:auto}
+#cards[data-crowd=many] .card{grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;gap:3px;padding:4px}#cards[data-crowd=many] .card h3{grid-column:1/-1;font-size:11px}#cards[data-crowd=many] .thumb{width:min(100%,76px)}#cards[data-crowd=many] .stats{gap:2px}#cards[data-crowd=many] .stats span{padding:2px;font-size:9px}#cards[data-crowd=many] .stats small{font-size:9px}#cards[data-crowd=many] .stats b{font-size:10px;line-height:1.2}
+#coachCard{flex:0 0 auto;border:1px solid #548e9e;border-radius:10px;background:#0a233a;padding:6px;margin-bottom:5px;min-width:0}.coachHeader{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;color:#a9eedc}#coachSound{min-height:26px;min-width:28px;font-size:13px;padding:2px 5px;border-radius:6px}#coachMode{font-size:11px;color:#c2dfeb}#coachFigure{display:block;width:100%;height:clamp(64px,18dvh,130px);margin:2px auto;background:#0b1c2b;border-radius:6px}.coachCount{display:flex;justify-content:space-between;gap:2px;font-size:10px;color:#c5e7e7;flex-wrap:wrap}.coachCount b{font-size:14px;color:#ffdb8c}#coachCue{font-size:11px;line-height:1.3;color:#a9eedc;padding-top:4px;min-height:2.3em}#cards{min-height:0}body.in-session .others{overflow:hidden}
+/* V10.22: camera-first portrait layout; teammates are independently horizontally scrollable. */
+body.in-session .split{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:6px}
+body.in-session .own{padding:5px}
+body.in-session .own h2{display:none}
+body.in-session #selfStats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:3px}
+body.in-session .own iframe{width:100%;height:100%;flex:1;min-height:0}
+body.in-session .others{padding:5px;min-height:0}
+body.in-session .others h2{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:0 2px 3px;flex:0 0 auto}
+body.in-session .others h2 small{font-weight:400;font-size:11px}
+body.in-session .others #cards{display:flex;flex-direction:row;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:thin;min-height:0}
+body.in-session #cards .card,body.in-session #cards[data-crowd=many] .card{flex:0 0 clamp(140px,43vw,192px);min-height:0;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:center;gap:3px;padding:5px}
+body.in-session #cards .card h3{grid-column:1/-1;font-size:12px}
+body.in-session #cards .thumb,body.in-session #cards[data-crowd=many] .thumb{width:100%;max-height:100%;min-height:0}
+body.in-session #cards .stats{grid-template-columns:1fr;gap:1px}
+body.in-session #cards .stats span{padding:1px 3px;font-size:10px}
+body.in-session #cards .stats b{font-size:11px}
+body.in-session #cards .stats small{font-size:9px}
+body.in-session .activityHead{margin-bottom:4px}
+body.in-session .shareSettings[open]{max-height:100px}
+body.in-session #activity>details:last-child{max-height:62px}
+@media(max-height:470px){body.in-session .split{grid-template-rows:minmax(0,3fr) minmax(0,2fr)}body.in-session .shareSettings[open]{max-height:64px}}
+/* V10.22: no outer stat row; the embedded camera draws a HUD. */
+body.in-session main{padding:2px}
+body.in-session .own{padding:0;overflow:hidden;border-radius:9px}
+body.in-session .own iframe{display:block;border-radius:9px;margin:0}
+body.in-session .activityHead{margin:2px 4px 3px}
+body.in-session .shareSettings{margin:0 3px 3px;padding:2px 5px}
+body.in-session .shareSettings summary{padding:2px}
+body.in-session #viewState{margin-bottom:2px!important}
+body.in-session.no-peers .split{grid-template-rows:minmax(0,1fr) auto}
+body.in-session.no-peers .split .others{min-height:50px}
+body.in-session.no-peers .split .others #cards{flex:0 0 auto;min-height:20px}
+body.in-session.no-peers .split .others .empty{margin:0 2px 2px}
+/* V10.22: setup is one vertically scrollable page, never a cropped fixed iframe. */
+html,body{max-width:100%;overflow-x:clip}
+body.in-session:not(.game-running) main{height:auto;min-height:100dvh;overflow:visible}
+body.in-session:not(.game-running) #activity{height:auto;min-height:0}
+body.in-session:not(.game-running) .split{display:flex;flex-direction:column;flex:none;height:auto;min-width:0}
+body.in-session:not(.game-running) .own{width:100%;min-width:0;flex:none;overflow:visible}
+body.in-session:not(.game-running) .own iframe{width:100%;max-width:100%;min-width:0;height:var(--setup-height,800px);flex:none}
+body.in-session:not(.game-running) .others{min-height:50px;max-width:100%}
+body.in-session:not(.game-running) .shareSettings[open],body.in-session:not(.game-running) #activity>details:last-child{max-height:none;overflow:visible}
+body.in-session.game-running .own iframe{width:100%;max-width:100%;min-width:0;height:100%;flex:1}
+
+.lobbyStep[data-stage='3']{background:#b91c1c;color:#fff!important}.lobbyTools{text-align:right}.lobbyStep{font-weight:800;padding:10px;border-radius:9px;background:#ffd34f;color:#18202a!important}
+#setup .guideNext{animation:lobbyPulse .9s ease-in-out infinite;color:#102130!important;border:3px solid #ffe9a3!important;font-weight:800}
+@keyframes lobbyPulse{0%,100%{background:#ffd34f;box-shadow:0 0 0 2px #ffe082}50%{background:#fff2ae;box-shadow:0 0 0 5px #ffe08270}}
+#setup #start.guideNext{color:white!important;animation:lobbyRed .9s ease-in-out infinite}
+@keyframes lobbyRed{0%,100%{background:#b91c1c}50%{background:#e34e40}}
+#lobbySheet[hidden]{display:none!important}#lobbySheet{position:fixed;inset:0;background:#0b2035;z-index:1000;display:flex;flex-direction:column;padding:8px}#lobbySheet>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px}#settingsFrame{flex:1;min-height:0;width:100%;border:0}
+@media(prefers-reduced-motion:reduce){#setup .guideNext{animation:none;background:#ffd34f}#setup #start.guideNext{background:#b91c1c}}
+#consentRow{padding:10px;border:3px solid transparent;border-radius:12px;margin:8px 0}#consentRow label{display:block}#consentRow.guideNext input{outline:2px solid #fff;outline-offset:3px}</style></head><body><main>
+<p class="muted">金門航海遊戲 · V10.22 手勢挑戰・即時設定</p><h1>選同一條航線，一起出發</h1>
+<p class="muted">同一群組、同一航線即可一起運動。匿名加入；預設只共享骨架與數據，影像須另行同意。</p>
+<section id="setup"><div class="lobbyTools"><button id="lobbySettings" type="button">⚙ 設定</button></div><p id="lobbyStep" class="lobbyStep">① 選擇單人或多人</p><div id="toolbar"><button id="solo">單人運動</button><button id="team" aria-pressed="true">多人連線</button></div><div id="cloudControls"><p id="consentRow"><label><input type="checkbox" id="consent"> 同意傳送匿名次數、頻率、進度、航段、距離、時間及選定的動作畫面給同一群組</label></p><p><button id="share">複製群組連結</button> <button id="demoMode">改用本機模擬</button></p><p id="connection" role="status" class="muted">尚未連線</p><p><a href="firebase-setup.html">管理員連線設定</a></p></div><h2>選擇航線</h2><div id="tabs" aria-label="航線"></div><p><button id="start" class="primary">進入運動畫面</button></p><p id="status" aria-live="polite">選一條航線再開始。</p></section>
+<div id="activity" hidden>
+<div class="activityHead"><div><strong id="title"></strong><small id="headCount"></small></div><button id="leave">離開</button></div>
+<details class="shareSettings"><summary>動作分享模式（預設骨架）</summary><label><input type="radio" name="view" id="poseMode" checked> 骨架（低流量）</label><label><input type="radio" name="view" id="imageMode"> 即時影像縮圖</label><label><input type="checkbox" id="imageConsent"> 同意同航玩家看到我的臉部及手勢縮圖（約每秒一張、無聲音，可隨時停止）</label><small>影像不作永久紀錄；對方仍可能截圖。無法取得影像時改顯示骨架。</small></details><small id="viewState" role="status" style="display:block;margin:0 4px 5px;font-size:11px">正在準備動作連線</small><div class="split"><div class="own"><h2>我的動作</h2><div id="selfStats" class="stats" hidden></div><iframe id="localGame" title="我的即時鏡頭及揮手動作" allow="camera; fullscreen"></iframe></div>
+<div class="others"><h2>同航選手 <small>← 左右滑動 →</small></h2>
+<div id="cards" tabindex="0" aria-label="同航隊員，左右滑動"></div></div></div>
+
+<details><summary>本機模擬測試</summary><button id="add">＋模擬隊員</button><button id="resetDemo">清除模擬</button><button id="swing">模擬揮手</button><p>模擬資料不傳送雲端。</p></details>
+</div></main><section id="lobbySheet" hidden role="dialog" aria-label="本機設定"><div><strong>本機設定</strong><button id="lobbySettingsClose">返回首頁</button></div><iframe id="settingsFrame" title="個人與教練設定"></iframe></section><script src="coach.js"></script><script src="lobby.js"></script><script src="cloud.js"></script></body></html>
