@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V10.18 手機版自動排版檢查</title><style>body{font:16px system-ui;background:#071b35;color:white;margin:12px}pre{white-space:pre-wrap}iframe{border:1px solid #5a8;display:block;max-width:100%;height:740px}button{font:inherit;padding:10px}</style><h1>V10.18 手機設定自動檢查</h1><p>本機模擬；不開啟鏡頭、不連線 Firebase、不修改個人資料。</p><button id="go">執行 320／390／430 px 排版測試</button><pre id="log" role="status"></pre><div id="host"></div><script>
+const log=document.querySelector('#log'),host=document.querySelector('#host'),pause=ms=>new Promise(r=>setTimeout(r,ms));
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+async function load(url,w){const f=document.createElement('iframe');f.style.width=w+'px';host.replaceChildren(f);await new Promise((resolve,reject)=>{f.onload=resolve;f.onerror=reject;f.src=url});return f}
+async function wait(fn){for(let i=0;i<60;i++){if(fn())return;await pause(100)}throw Error('等待畫面載入逾時')}
+async function inspect(doc,w,label){
+ for(const id of ['profileSettings','designDetails','calibrationSettings'])doc.getElementById(id).open=true;
+ await pause(300);
+ const ids=['pAge','pHeight','pWeight','pSex','pIntensity','actualLoad','assessmentGoal','d_route','d_step','d_goal','d_ship','d_weather','d_reward','d_direction','d_limit','d_difficulty','d_load','preset0','preset1','preset2','preset3','face','earMargin','width','outerWidth','tol','framing','loadSlider'];
+ const viewport=doc.documentElement.clientWidth;
+ for(const id of ids){const e=doc.getElementById(id),b=e?.getBoundingClientRect();assert(b&&b.width>0&&b.height>0,label+' 隱藏 '+id);assert(b.left>=-1&&b.right<=viewport+1,label+' 超出 '+id+' ('+b.right+' > '+viewport+')')}
+ assert(doc.documentElement.scrollWidth<=viewport+1,label+' 水平溢出 '+doc.documentElement.scrollWidth);
+ assert(doc.querySelector('a[href="student-prompt.html"]').getClientRects().length,label+' 學生指令缺失');
+ log.textContent+='PASS '+w+' px '+label+'：'+ids.length+' 項設定、指令、無水平溢出\n';
+}
+document.querySelector('#go').onclick=async()=>{log.textContent='開始檢查…\n';try{for(const w of [320,390,430]){
+ const solo=await load('play.html?route=1',w);await wait(()=>solo.contentDocument.getElementById('profileSummary')?.textContent.includes('kg'));await inspect(solo.contentDocument,w,'單人');
+ const outer=await load('index.html',w),doc=outer.contentDocument;await wait(()=>doc.querySelectorAll('#tabs button').length===5);doc.getElementById('demoMode').click();doc.querySelectorAll('#tabs button')[1].click();doc.getElementById('start').click();
+ const frame=doc.getElementById('localGame');await wait(()=>frame.contentDocument?.getElementById('profileSummary')?.textContent.includes('kg'));await inspect(frame.contentDocument,w,'多人');
+ await wait(()=>frame.clientHeight>=frame.contentDocument.querySelector('main').scrollHeight-2);
+ assert(frame.contentDocument.getElementById('d_route').value==='1','同航線設定錯誤');assert(frame.contentDocument.getElementById('d_route').disabled,'多人航線未鎖定');
+ frame.contentDocument.getElementById('randomDesign').click();assert(frame.contentDocument.getElementById('d_route').value==='1','隨機設計變更了多人航線');
+ assert(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,'多人外層溢出');
+ log.textContent+='PASS '+w+' px 多人整頁高度及航線鎖定\n';
+ doc.getElementById('leave').click();
+ }host.replaceChildren();log.textContent+='全部通過。\n'}catch(e){log.textContent+='FAIL '+e.message+'\n'}};
+</script></html>
