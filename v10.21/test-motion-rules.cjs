@@ -1,0 +1,46 @@
+const assert=require('node:assert/strict'),M=require('./motion-rules.js');
+const h=[{x:.5,y:.8},{x:.46,y:.69},{x:.41,y:.60},{x:.39,y:.49},{x:.37,y:.38},
+ ...[.48,.55,.62,.69].flatMap(x=>[{x,y:.61},{x,y:.52},{x:x+.035,y:.56},{x:x+.035,y:.65}])];
+assert.equal(h.length,21);assert.equal(M.thumbsUp(h),true);
+assert.deepEqual(M.points('strict',h,null,15,h),M.referencePoints("strict",h));
+assert.deepEqual(M.points('moderate',h,null,15,h),M.referencePoints("moderate",h));
+assert.equal(M.points('loose',h,null,15,h).length,21);
+const open=h.map(p=>({...p})); for(const i of [5,9,13,17])for(let j=1;j<=3;j++)open[i+j]={x:open[i].x,y:open[i].y-j*.06};
+assert.equal(M.thumbsUp(open),false);assert.equal(M.points('strict',open,null,15,open).length,0);assert.equal(M.points('moderate',open,null,15,open).length,2);
+const folded=h.map(p=>({...p}));folded[4]={x:.49,y:.65};assert.equal(M.thumbsUp(folded),false);
+assert.deepEqual(M.points('strict',null,[],15,h),[]);
+const pose=[];pose[21]={x:.4,y:.4,visibility:.8};pose[17]={x:.3,y:.3,visibility:.7};assert.deepEqual(M.points('moderate',null,pose,15,h),[]);
+console.log('PASS: loose all points, standard thumb OR little finger, strict thumb only with curled four fingers and extended upward thumb; invalid/missing landmarks rejected');
+
+const g=M.guideBand({left:.3,right:.7,y:.5},400,600,"moderate");
+const tr=new M.CrossingTracker();
+const pt=(key,x,y=.5)=>({key,x,y});
+const u=(points,now,hand=0)=>tr.update({points,guide:g,now,hand});
+assert.equal(u([pt("thumb",.29),pt("pinky",.71)],0).event,"anchor");
+assert.equal(u([pt("thumb",.40),pt("pinky",.73)],100).event,"wait");
+assert.equal(u([pt("thumb",.71),pt("pinky",.75)],200).event,"cross");
+assert.equal(u([pt("thumb",.72)],250).event,"wait");
+assert.equal(u([pt("thumb",.29,.95)],300).event,"outside");
+assert.equal(u([],380).event,"missing");
+assert.equal(u([pt("thumb",.29)],400).event,"cross");
+assert.equal(u([],1300).event,"missing");
+assert.equal(u([pt("pinky",.71)],1400).event,"anchor");
+assert.equal(u([pt("pinky",.29)],1550).event,"cross");
+assert.equal(u([pt("pinky",.71)],1700,1).event,"anchor");
+assert.equal(M.referencePoints("strict",open)[0].key,"thumb");
+assert.ok(M.guideBand({left:.3,right:.7,y:.5},400,600,"strict").top>g.top);
+console.log("PASS: same root crossing, no mixed point double count, visible bounds, brief occlusion, reacquire, hand switch");
+
+const strictBand=M.guideBand({left:.3,right:.7,y:.45},400,600,"strict");
+assert.equal(strictBand.angle,40);assert.equal(g.angle,60);
+assert.ok(strictBand.bottom>=.66);
+const angled=new M.CrossingTracker();
+assert.equal(angled.update({points:[pt("thumb",.29,.38)],guide:strictBand,now:0,hand:0}).event,"anchor");
+assert.equal(angled.update({points:[pt("thumb",.71,.55)],guide:strictBand,now:200,hand:0}).event,"cross");
+const notAllowed=new M.CrossingTracker();
+assert.equal(notAllowed.update({points:[pt("thumb",.29,.23)],guide:strictBand,now:0,hand:0}).event,"anchor");
+assert.equal(notAllowed.update({points:[pt("thumb",.71,.66)],guide:strictBand,now:200,hand:0}).event,"angle");
+const pose2=[];pose2[15]={...h[0],visibility:.9};
+assert.equal(M.mergeHands([null,null],{multiHandLandmarks:[h],multiHandedness:[{label:"Right"}]},pose2)[0],h);
+assert.deepEqual(M.mergeHands([h,null],{multiHandLandmarks:[h]},pose2),[h,null]);
+console.log("PASS: 60/40 degree boundaries, broader vertical band, real hand fallback wrist assignment and no duplicates");
